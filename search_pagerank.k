@@ -1,7 +1,7 @@
 namespace search_pagerank;
 
 import std;
-import .internal.core;
+import .internal.search_pagerank_core;
 
 struct RankResult {
     ok:       bool = false,
@@ -26,7 +26,7 @@ fn rank_nodes(adj: const bool[:], n: i64, iters: i64) -> RankResult {
         let base = 200 / n;
         for i in 0..n { nxt[i] = base; }
         for u in 0..n {
-            let deg = core::out_degree(adj, u, n);
+            let deg = search_pagerank_core::out_degree(adj, u, n);
             if deg > 0 {
                 let share = (pr[u] * 80) / (100 * deg);
                 for v in 0..n {

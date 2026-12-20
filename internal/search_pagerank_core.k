@@ -1,4 +1,4 @@
-namespace core;
+namespace search_pagerank_core;
 
 import std;
 
