@@ -1,6 +1,6 @@
 # k-search-pagerank
 
-K0717 · 链接重要度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0717 · 链接重要度 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 整数定标 PageRank 幂迭代计算器(阻尼系数 d=80%)，执行指定迭代轮次并选出最高权节点，校验节点数与迭代参数。
 
@@ -11,7 +11,7 @@ K0717 · 链接重要度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_pagerank;`：
 
 ```sh
-k add kense-labs/k-search-pagerank --version "^0.1.0"
+k add kense-labs/k-search-pagerank --version "^0.1.1"
 k lock
 k audit
 ```
