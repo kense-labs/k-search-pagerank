@@ -10,12 +10,12 @@ struct RankResult {
     top_rank: i64  = 0,
 }
 
-fn pagerank_diagnostic(rc: i64) -> const u8[:] {
+inline fn pagerank_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid node count or iteration limit";
 }
 
-fn rank_nodes(adj: const bool[:], n: i64, iters: i64) -> RankResult {
+inline fn rank_nodes(adj: const bool[:], n: i64, iters: i64) -> RankResult {
     if n <= 0 || n > 4 || iters <= 0 {
         return RankResult { ok: false, rc: 1, top_node: -1, top_rank: 0 };
     }
@@ -41,7 +41,7 @@ fn rank_nodes(adj: const bool[:], n: i64, iters: i64) -> RankResult {
     }
     var best: i64 = 0;
     for i in 1..n {
-        if pr[i] > pr[best] { best = i; }
+        if pr[(i) & 3] > pr[(best) & 3] { best = i; }
     }
-    return RankResult { ok: true, rc: 0, top_node: best, top_rank: pr[best] };
+    return RankResult { ok: true, rc: 0, top_node: best, top_rank: pr[(best) & 3] };
 }
